@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-[#0B1120]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatVerse AI — Modern Intelligent Workspace</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandBg: '#0B1120',
+                        brandSecondary: '#111827',
+                        brandAccent: '#3B82F6',
+                        brandPurple: '#8B5CF6',
+                        brandCyan: '#06B6D4',
+                        brandSuccess: '#22C55E',
+                        brandDanger: '#EF4444'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                        manrope: ['Manrope', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* Custom Premium Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(59, 130, 246, 0.25);
+            border-radius: 9px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(139, 92, 246, 0.4);
+        }
+
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px border-slate-800/80;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(59, 130, 246, 0.2); }
+            50% { box-shadow: 0 0 25px rgba(139, 92, 246, 0.45); }
+        }
+        .pulse-glow {
+            animation: pulseGlow 3s infinite;
+        }
+
+        /* Hide Scrollbar Standard */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="h-full text-slate-100 font-sans relative overflow-hidden select-none">
+
+    <!-- Interactive Neural Connection Canvas Layer -->
+    <canvas id="neuralCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Global Toast Alert Container -->
+    <div id="toastContainer" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- AUTHENTICATION SCREEN WRAPPER -->
+    <div id="authScreen" class="relative min-h-screen flex items-center justify-center p-4 z-10 transition-all duration-500">
+        <div class="absolute top-1/4 left-1/4 w-80 h-80 bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="w-full max-w-md bg-slate-900/80 backdrop-blur-2xl border border-slate-800/90 p-8 rounded-2xl shadow-2xl relative z-10 transition-all">
+            <!-- Brand Identity -->
+            <div class="flex flex-col items-center justify-center mb-8">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-500 via-purple-500 to-cyan-400 p-0.5 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                    <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
+                        <!-- Custom Premium Logo Vector -->
+                        <svg class="w-9 h-9 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                </div>
+                <h1 class="text-3xl font-bold font-poppins mt-4 bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+                    ChatVerse <span class="text-blue-400 font-normal">AI</span>
+                </h1>
+                <p class="text-slate-400 text-xs mt-1 tracking-wider uppercase">Next-Gen Workspace Pipeline</p>
+            </div>
+
+            <!-- Auth Forms Router Container -->
+            <div id="authFormRouter">
+                <!-- Initial Login Form View (Rendered dynamically by JS) -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APPLICATION WORKSPACE -->
+    <div id="appWorkspace" class="hidden w-full h-screen relative z-10 flex overflow-hidden">
+        
+        <!-- LEFT SLIDEOUT ICON NAVIGATION (DESKTOP) -->
+        <aside id="leftIconNavigation" class="hidden sm:flex flex-col items-center justify-between py-6 px-3 border-r border-slate-800/80 bg-slate-950/80 backdrop-blur-xl z-20">
+            <div class="flex flex-col items-center gap-8 w-full">
+                <!-- Branding Mini Logo Trigger -->
+                <div onclick="sysGoHome()" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-500 to-purple-600 p-0.5 flex items-center justify-center shadow-lg shadow-blue-500/10 cursor-pointer hover:scale-105 transition-all">
+                    <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+                        <svg class="w-5 h-5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs Icons List -->
+                <div class="flex flex-col items-center gap-4 w-full" id="navigationTabsList">
+                    <!-- Dynamic Generation via Javascript -->
+                </div>
+            </div>
+
+            <!-- Profile and Logout Options -->
+            <div class="flex flex-col items-center gap-4 w-full">
+                <button onclick="switchTab('settings')" class="w-10 h-10 rounded-full bg-slate-800 border-2 border-slate-700 hover:scale-105 transition-all flex items-center justify-center overflow-hidden" title="Workspace Profile Settings">
+                    <span id="userAvatarPlaceholder" class="text-base">⚡</span>
+                </button>
+                <button onclick="triggerLogout()" class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-all" title="Disconnect Session">
+                    <i data-lucide="log-out" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- SECONDARY SIDEBAR PANEL: CONVERSATIONS/DIRECTORIES -->
+        <section id="sidebarPanel" class="w-full md:w-80 flex flex-col border-r border-slate-800/60 bg-slate-900/40 backdrop-blur-md z-10 transition-all">
+            <div class="p-4 border-b border-slate-800/60">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 id="panelTitle" class="text-lg font-bold font-poppins text-white uppercase tracking-wider">Active Pipelines</h3>
+                    <div class="flex sm:hidden gap-2">
+                        <button onclick="switchTab('settings')" class="text-slate-400 hover:text-white">
+                            <i data-lucide="settings" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="triggerLogout()" class="text-slate-500 hover:text-rose-400">
+                            <i data-lucide="log-out" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Query Search Bar -->
+                <div class="relative">
+                    <i data-lucide="search" class="absolute left-3 top-2.5 w-4 h-4 text-slate-500"></i>
+                    <input 
+                        type="text" 
+                        id="pipelineSearch"
+                        oninput="handleSearchQuery(this.value)"
+                        placeholder="Search pipelines or files..." 
+                        class="w-full bg-slate-950/80 border border-slate-800/80 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-lg py-2 pl-9 pr-4 text-xs text-slate-200 outline-none transition-all"
+                    />
+                </div>
+            </div>
+
+            <!-- Scrollable List Container -->
+            <div id="pipelineList" class="flex-grow overflow-y-auto custom-scrollbar p-2 space-y-1">
+                <!-- Dyn List elements generated by JS -->
+            </div>
+
+            <!-- Mobile Bottom Quick Navigation bar -->
+            <div class="flex sm:hidden justify-around py-3 border-t border-slate-800/80 bg-slate-950/80">
+                <button onclick="switchTab('chats')" class="flex flex-col items-center gap-1 text-blue-400">
+                    <i data-lucide="message-square" class="w-5 h-5"></i>
+                    <span class="text-[9px]">Chats</span>
+                </button>
+                <button onclick="switchTab('groups')" class="flex flex-col items-center gap-1 text-slate-500">
+                    <i data-lucide="users" class="w-5 h-5"></i>
+                    <span class="text-[9px]">Groups</span>
+                </button>
+                <button onclick="switchTab('admin')" class="flex flex-col items-center gap-1 text-slate-500">
+                    <i data-lucide="shield" class="w-5 h-5"></i>
+                    <span class="text-[9px]">Admin</span>
+                </button>
+                <button onclick="switchTab('settings')" class="flex flex-col items-center gap-1 text-slate-500">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span class="text-[9px]">Settings</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- CENTRAL CORE DISPLAY WORKSPACE (Chats or Screens) -->
+        <main id="centralCoreWorkspace" class="flex-grow flex flex-col bg-slate-950/40 relative z-10 overflow-hidden">
+            <!-- This workspace shifts views dynamically (Chat panel / Settings panel / Admin dashboard) -->
+        </main>
+
+        <!-- RIGHT COLLAPSIBLE INFORMATION SIDEBAR -->
+        <aside id="rightInformationPanel" class="hidden lg:flex w-72 border-l border-slate-800/85 bg-slate-950/60 backdrop-blur-xl flex-col z-10 transition-all">
+            <!-- Dynamic context information display of current selected channel/user -->
+        </aside>
+
+    </div>
+
+    <!-- RICH MULTIMEDIA ATTACHMENT MODAL DIALOGUE -->
+    <div id="attachmentModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl relative">
+            <button onclick="closeAttachmentModal()" class="absolute top-4 right-4 text-slate-500 hover:text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h3 class="text-base font-bold font-poppins text-white mb-4">Attach Rich Workspace Asset</h3>
+            
+            <div class="grid grid-cols-3 gap-3 mb-6">
+                <button onclick="attachAsset('image')" class="flex flex-col items-center p-4 bg-slate-950 hover:bg-slate-800/80 border border-slate-800 rounded-xl transition-all">
+                    <i data-lucide="image" class="w-6 h-6 text-blue-400 mb-2"></i>
+                    <span class="text-xs">Mock Image</span>
+                </button>
+                <button onclick="attachAsset('code')" class="flex flex-col items-center p-4 bg-slate-950 hover:bg-slate-800/80 border border-slate-800 rounded-xl transition-all">
+                    <i data-lucide="code" class="w-6 h-6 text-purple-400 mb-2"></i>
+                    <span class="text-xs">JS Code Block</span>
+                </button>
+                <button onclick="attachAsset('document')" class="flex flex-col items-center p-4 bg-slate-950 hover:bg-slate-800/80 border border-slate-800 rounded-xl transition-all">
+                    <i data-lucide="file-text" class="w-6 h-6 text-cyan-400 mb-2"></i>
+                    <span class="text-xs">PDF Document</span>
+                </button>
+            </div>
+            
+            <div id="selectedAssetPreview" class="hidden p-3 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-400"></div>
+        </div>
+    </div>
+
+    <!-- FULLSCREEN MEDIA VIEWER MODAL -->
+    <div id="mediaViewerModal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4">
+        <button onclick="closeMediaViewer()" class="absolute top-6 right-6 text-slate-400 hover:text-white bg-slate-900/85 p-2 rounded-full border border-slate-800">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <div class="max-w-4xl max-h-[80vh] flex items-center justify-center">
+            <img id="fullscreenImg" src="" alt="Fullscreen asset preview" class="max-w-full max-h-full rounded-lg object-contain">
+        </div>
+        <p id="mediaViewerTitle" class="text-slate-300 text-xs mt-4 font-mono"></p>
+    </div>
+
+    <!-- JAVASCRIPT ARCHITECTURE -->
+    <script>
+        // Real-Time Databases Mock Configuration
+        const INITIAL_CHATS = [
+            {
+                id: 'ai-assistant',
+                name: 'Core Gemini LLM',
+                avatar: '🤖',
+                isAI: true,
+                status: 'Online',
+                bio: 'Direct integration with Gemini Flash. Ready to script code, translate content, and automate tasks.',
+                unread: 0,
+                pinned: true,
+                type: 'one-to-one',
+                phone: '+1 (800) GEMINI-AI',
+                email: 'ai-core@chatverse.io',
+                social: { twitter: '@ChatVerseAI', github: 'chatverse-core' }
+            },
+            {
+                id: 'sarah-pm',
+                name: 'Sarah Jenkins',
+                avatar: '👩‍💻',
+                isAI: false,
+                status: 'Online',
+                bio: 'Lead Product Manager @ ChatVerse. Focused on micro-animations and next-gen layouts.',
+                unread: 1,
+                pinned: true,
+                type: 'one-to-one',
+                phone: '+1 (555) 389-2091',
+                email: 'sarah.j@chatverse.io',
+                social: { twitter: '@sarah_builds', github: 'sarah-j-pm' }
+            },
+            {
+                id: 'elon-rust',
+                name: 'Elon Rustacean',
+                avatar: '👨‍🚀',
+                isAI: false,
+                status: 'Offline',
+                bio: 'Lead Systems Architect. Building the high-frequency WebAssembly engine core.',
+                unread: 0,
+                pinned: false,
+                type: 'one-to-one',
+                phone: '+1 (555) 902-1212',
+                email: 'elon.rust@chatverse.io',
+                social: { twitter: '@elon_dev_rust', github: 'elon-rustacean' }
+            },
+            {
+                id: 'innovators-guild',
+                name: 'Design Innovations Guild',
+                avatar: '🎨',
+                isAI: false,
+                status: 'Group',
+                bio: 'Official workspace for the designers, animators, and asset architects of ChatVerse.',
+                unread: 3,
+                pinned: false,
+                type: 'group',
+                membersCount: 4,
+                members: ['Alex Developer', 'Sarah Jenkins', 'Alice Visuals', 'Elon Rustacean'],
+                description: 'Designing custom frosted-glass palettes and soundscapes.',
+                email: 'guild-design@chatverse.io'
+            },
+            {
+                id: 'alice-visuals',
+                name: 'Alice Visual Artisan',
+                avatar: '👩‍🎨',
+                isAI: false,
+                status: 'Online',
+                bio: 'Motion Graph Architect. Crafting visual particles that react with audio amplitudes.',
+                unread: 0,
+                pinned: false,
+                type: 'one-to-one',
+                phone: '+1 (555) 732-4411',
+                email: 'alice.d@chatverse.io',
+                social: { twitter: '@alice_pixels', github: 'alice-designs' }
+            }
+        ];
+
+        const INITIAL_MESSAGES = [
+            {
+                id: 'm1',
+                chatId: 'sarah-pm',
+                sender: 'sarah-pm',
+                text: "Team! Check out the updated design system. Are we supporting dynamic interactive sound notifications?",
+                timestamp: '10:42 AM',
+                status: 'read',
+                reactions: ['👍', '🔥']
+            },
+            {
+                id: 'm2',
+                chatId: 'sarah-pm',
+                sender: 'me',
+                text: "Absolutely. I built an AudioContext synthesizer that triggers sleek sine and square beep sweeps during interaction pipelines.",
+                timestamp: '10:45 AM',
+                status: 'read'
+            },
+            {
+                id: 'm3',
+                chatId: 'ai-assistant',
+                sender: 'ai-assistant',
+                text: "Salutations! I am the ChatVerse Core Intelligence, running via Gemini API. Type query parameters or request code optimization workflows.",
+                timestamp: '09:00 AM',
+                status: 'read'
+            },
+            {
+                id: 'm4',
+                chatId: 'innovators-guild',
+                sender: 'alice-visuals',
+                text: "Guys, check out this backdrop-blur glow. Combining rgb values with soft shadows creates real visual weight! ✨",
+                timestamp: 'Yesterday',
+                status: 'read',
+                reactions: ['💖']
+            },
+            {
+                id: 'm5',
+                chatId: 'innovators-guild',
+                sender: 'elon-rust',
+                text: "Tested frame rendering on modern systems. Constant 60fps achieved with full canvas interactions. Great optimization.",
+                timestamp: 'Yesterday',
+                status: 'read'
+            }
+        ];
+
+        // Centralized Application State Storage
+        let state = {
+            isLoggedIn: false,
+            authView: 'login', // 'login' | 'register' | 'forgot'
+            currentTab: 'chats', // 'chats' | 'groups' | 'contacts' | 'saved' | 'admin' | 'settings'
+            activeChatId: 'ai-assistant',
+            rightSidebarOpen: true,
+            currentUser: {
+                name: 'Alex Developer',
+                username: '@alexdev',
+                avatar: '⚡',
+                bio: 'Fullstack Visual Architect & Sound Designer. Crafting micro-animations.',
+                phone: '+1 (555) 123-4567',
+                email: 'alex.dev@chatverse.io',
+                role: 'Server Administrator'
+            },
+            chats: [...INITIAL_CHATS],
+            messages: [...INITIAL_MESSAGES],
+            pinnedMessages: {}, // chatId -> messageId
+            soundEnabled: true,
+            pipelineSearchQuery: '',
+            isRecording: false,
+            recordingDuration: 0,
+            voiceInterval: null,
+            aiIsTyping: false,
+            selectedAttachment: null // null | {type, payload, preview}
+        };
+
+        // Pure WebAudio System Sound Synthesizer
+        function playInteractionSound(actionType) {
+            if (!state.soundEnabled) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (actionType === 'send') {
+                    osc.frequency.setValueAtTime(520, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(1040, ctx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.15);
+                } else if (actionType === 'receive') {
+                    osc.frequency.setValueAtTime(780, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(390, ctx.currentTime + 0.22);
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.22);
+                } else if (actionType === 'toast') {
+                    osc.frequency.setValueAtTime(261.63, ctx.currentTime); // C4
+                    osc.frequency.setValueAtTime(329.63, ctx.currentTime + 0.08); // E4
+                    osc.frequency.setValueAtTime(392.00, ctx.currentTime + 0.16); // G4
+                    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.3);
+                } else if (actionType === 'click') {
+                    osc.frequency.setValueAtTime(450, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.02, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.05);
+                }
+            } catch (err) {
+                console.warn('Audio synthesis restricted or blocked: ', err);
+            }
+        }
+
+        // Global Alert Toast Dispatcher
+        function triggerToast(text, icon = '✨') {
+            const container = document.getElementById('toastContainer');
+            const alert = document.createElement('div');
+            alert.className = "flex items-center gap-3 bg-slate-950/95 border border-blue-500/30 backdrop-blur-md text-white font-medium text-xs px-5 py-3 rounded-xl shadow-2xl pointer-events-auto transform transition-all duration-300 opacity-0 -translate-y-4";
+            alert.innerHTML = `<span class="text-base">${icon}</span><span>${text}</span>`;
+            
+            container.appendChild(alert);
+            // Trigger animation frame layout transition
+            requestAnimationFrame(() => {
+                alert.classList.remove('opacity-0', '-translate-y-4');
+            });
+
+            playInteractionSound('toast');
+
+            setTimeout(() => {
+                alert.classList.add('opacity-0', 'translate-y-4');
+                setTimeout(() => alert.remove(), 300);
+            }, 3500);
+        }
+
+        // Custom Google Gemini API Integration Layer
+        async function queryGemini(userPrompt) {
+            state.aiIsTyping = true;
+            renderCentralWorkspace();
+            playInteractionSound('receive');
+
+            try {
+                // Fetch dynamic API credentials supplied automatically by Workspace Runtime Environment
+                const apiKey = ""; 
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [
+                        {
+                            role: "user",
+                            parts: [{ text: `You are the core neural model representing ChatVerse AI, a futuristic collaborative portal. Provide a structured, intelligent, premium-feeling reply (max 3 short paragraphs). Question: ${userPrompt}` }]
+                        }
+                    ],
+                    generationConfig: {
+                        maxOutputTokens: 600,
+                        temperature: 0.7
+                    }
+                };
+
+                const res = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json();
+                const aiResponseText = data?.candidates?.[0]?.content?.parts?.[0]?.text || 
+                                       "Intelligence connection established, but prompt structure generated blank responses. How can I facilitate your network queries?";
+
+                const aiMsg = {
+                    id: `ai-${Date.now()}`,
+                    chatId: 'ai-assistant',
+                    sender: 'ai-assistant',
+                    text: aiResponseText,
+                    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                    status: 'read'
+                };
+
+                state.messages.push(aiMsg);
+                playInteractionSound('receive');
+                triggerToast('Gemini Dispatch Completed!', '🤖');
+            } catch (err) {
+                console.error("Gemini API Pipeline error:", err);
+                // Sandbox offline fallback logic
+                const offlineMsg = {
+                    id: `ai-fallback-${Date.now()}`,
+                    chatId: 'ai-assistant',
+                    sender: 'ai-assistant',
+                    text: `🤖 [SANDBOX ARCHITECTURE DEMO]: Operational in local demonstration node. You asked: "${userPrompt}". I am fully ready to code, process information vectors, and resolve your questions.`,
+                    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                    status: 'read'
+                };
+                state.messages.push(offlineMsg);
+                playInteractionSound('receive');
+            } finally {
+                state.aiIsTyping = false;
+                renderCentralWorkspace();
+                scrollToLatestMessage();
+            }
+        }
+
+        // View Routers & Screen Switchers
+        function renderAuthScreen() {
+            const container = document.getElementById('authFormRouter');
+            if (state.authView === 'login') {
+                container.innerHTML = `
+                    <form onsubmit="handleAuthSubmit(event)" class="space-y-5 animate-fade-in">
+                        <div>
+                            <label class="block text-slate-300 text-xs font-semibold mb-2">EMAIL ARCHITECT</label>
+                            <div class="relative">
+                                <i data-lucide="mail" class="absolute left-3 top-3 w-4 h-4 text-slate-500"></i>
+                                <input type="email" id="authEmail" placeholder="alex.dev@chatverse.io" required
+                                    class="w-full bg-slate-950/60 border border-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-lg py-2.5 pl-10 pr-4 text-sm text-slate-200 outline-none transition-all" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 text-xs font-semibold mb-2">ACCESS PHRASE (PASSWORD)</label>
+                            <div class="relative">
+                                <i data-lucide="lock" class="absolute left-3 top-3 w-4 h-4 text-slate-500"></i>
+                                <input type="password" id="authPassword" placeholder="••••••••" required
+                                    class="w-full bg-slate-950/60 border border-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-lg py-2.5 pl-10 pr-10 text-sm text-slate-200 outline-none transition-all" />
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-xs">
+                            <label class="flex items-center text-slate-400 cursor-pointer">
+                                <input type="checkbox" class="mr-1.5 rounded border-slate-800 bg-slate-950/60 text-blue-500 focus:ring-0" />
+                                Persistent Telemetry
+                            </label>
+                            <button type="button" onclick="setAuthView('forgot')" class="text-blue-400 hover:underline">Recover Node?</button>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-medium text-sm py-2.5 rounded-lg shadow-lg hover:shadow-blue-500/10 transition-all transform hover:-translate-y-0.5">
+                            Sync Identity Portal
+                        </button>
+                    </form>
+                    <div class="mt-6 text-center text-xs text-slate-400">
+                        <p>New workspace signature? <button onclick="setAuthView('register')" class="text-blue-400 hover:underline">Deploy an Identity</button></p>
+                    </div>
+                `;
+            } else if (state.authView === 'register') {
+                container.innerHTML = `
+                    <form onsubmit="handleAuthSubmit(event)" class="space-y-5 animate-fade-in">
+                        <div>
+                            <label class="block text-slate-300 text-xs font-semibold mb-2">IDENTITY NAME</label>
+                            <div class="relative">
+                                <i data-lucide="user" class="absolute left-3 top-3 w-4 h-4 text-slate-500"></i>
+                                <input type="text" id="regName" placeholder="Alex Developer" required
+                                    class="w-full bg-slate-950/60 border border-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-lg py-2.5 pl-10 pr-4 text-sm text-slate-200 outline-none transition-all" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 text-xs font-semibold mb-2">EMAIL ROUTING</label>
+                            <div class="relative">
+                                <i data-lucide="mail" class="absolute left-3 top-3 w-4 h-4 text-slate-500"></i>
+                                <input type="email" id="regEmail" placeholder="alex.dev@chatverse.io" required
+                                    class="w-full bg-slate-950/60 border border-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-lg py-2.5 pl-10 pr-4 text-sm text-slate-200 outline-none transition-all" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 text-xs font-semibold mb-2">KEY PASSWORD</label>
+                            <div class="relative">
+                                <i data-lucide="lock" class="absolute left-3 top-3 w-4 h-4 text-slate-500"></i>
+                                <input type="password" id="regPassword" placeholder="••••••••" required
+                                    class="w-full bg-slate-950/60 border border-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-lg py-2.5 pl-10 pr-10 text-sm text-slate-200 outline-none transition-all" />
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-medium text-sm py-2.5 rounded-lg shadow-lg hover:shadow-purple-500/10 transition-all transform hover:-translate-y-0.5">
+                            Generate Node Identity
+                        </button>
+                    </form>
+                    <div class="mt-6 text-center text-xs text-slate-400">
+                        <p>Already mapped? <button onclick="setAuthView('login')" class="text-blue-400 hover:underline">Access Portal</button></p>
+                    </div>
+                `;
+            } else if (state.authView === 'forgot') {
+                container.innerHTML = `
+                    <form onsubmit="handleAuthSubmit(event)" class="space-y-5 animate-fade-in">
+                        <div>
+                            <label class="block text-slate-300 text-xs font-semibold mb-2">VERIFIED NODE EMAIL</label>
+                            <div class="relative">
+                                <i data-lucide="mail" class="absolute left-3 top-3 w-4 h-4 text-slate-500"></i>
+                                <input type="email" id="forgotEmail" placeholder="alex.dev@chatverse.io" required
+                                    class="w-full bg-slate-950/60 border border-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-lg py-2.5 pl-10 pr-4 text-sm text-slate-200 outline-none transition-all" />
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-medium text-sm py-2.5 rounded-lg shadow-lg hover:shadow-cyan-500/10 transition-all transform hover:-translate-y-0.5">
+                            Dispatch Security Link
+                        </button>
+                    </form>
+                    <div class="mt-6 text-center text-xs text-slate-400">
+                        <p>Remember parameters? <button onclick="setAuthView('login')" class="text-blue-400 hover:underline">Portal Access</button></p>
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        function setAuthView(viewName) {
+            state.authView = viewName;
+            renderAuthScreen();
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            if (state.authView === 'login') {
+                const email = document.getElementById('authEmail').value;
+                if (email) state.currentUser.email = email;
+                state.isLoggedIn = true;
+                triggerToast("Identity synchronized correctly!", "🔐");
+            } else if (state.authView === 'register') {
+                const name = document.getElementById('regName').value;
+                const email = document.getElementById('regEmail').value;
+                state.currentUser.name = name;
+                state.currentUser.email = email;
+                state.isLoggedIn = true;
+                triggerToast("Welcome aboard, Developer!", "🚀");
+            } else if (state.authView === 'forgot') {
+                triggerToast("Node link sent to mailbox!", "✉️");
+                setAuthView('login');
+                return;
+            }
+
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('appWorkspace').classList.remove('hidden');
+            document.getElementById('userAvatarPlaceholder').innerText = state.currentUser.avatar;
+            initAppLayout();
+        }
+
+        function triggerLogout() {
+            state.isLoggedIn = false;
+            document.getElementById('appWorkspace').classList.add('hidden');
+            document.getElementById('authScreen').classList.remove('hidden');
+            setAuthView('login');
+            triggerToast("Secure telemetry closed.", "🔒");
+        }
+
+        // Navigation Left Sidebar Tabs Items Definitions
+        const SIDE_TABS = [
+            { id: 'chats', label: 'Pipelines', icon: 'message-square' },
+            { id: 'groups', label: 'Guilds', icon: 'users' },
+            { id: 'contacts', label: 'Identity Directory', icon: 'user-plus' },
+            { id: 'admin', label: 'Admin Telemetry', icon: 'shield' },
+            { id: 'settings', label: 'Settings Panel', icon: 'settings' }
+        ];
+
+        function initAppLayout() {
+            // Render Side navigation items
+            const navContainer = document.getElementById('navigationTabsList');
+            navContainer.innerHTML = SIDE_TABS.map(tab => `
+                <button onclick="switchTab('${tab.id}')" id="nav-btn-${tab.id}" title="${tab.label}"
+                    class="relative w-10 h-10 rounded-xl flex items-center justify-center transition-all text-slate-400 hover:text-white hover:bg-slate-900/60">
+                    <i data-lucide="${tab.icon}" class="w-5 h-5"></i>
+                </button>
+            `).join('');
+
+            switchTab('chats');
+            lucide.createIcons();
+        }
+
+        function switchTab(tabId) {
+            playInteractionSound('click');
+            state.currentTab = tabId;
+            
+            // Highlight icon
+            SIDE_TABS.forEach(t => {
+                const btn = document.getElementById(`nav-btn-${t.id}`);
+                if (btn) {
+                    if (t.id === tabId) {
+                        btn.className = "relative w-10 h-10 rounded-xl flex items-center justify-center transition-all bg-blue-600 text-white shadow-lg shadow-blue-600/20";
+                    } else {
+                        btn.className = "relative w-10 h-10 rounded-xl flex items-center justify-center transition-all text-slate-400 hover:text-white hover:bg-slate-900/60";
+                    }
+                }
+            });
+
+            // Set search panel header text
+            const titleEl = document.getElementById('panelTitle');
+            if (tabId === 'chats') titleEl.innerText = "Active Pipelines";
+            else if (tabId === 'groups') titleEl.innerText = "Design Guilds";
+            else if (tabId === 'contacts') titleEl.innerText = "Connected Users";
+            else if (tabId === 'admin') titleEl.innerText = "Admin Vectors";
+            else if (tabId === 'settings') titleEl.innerText = "Profile Setup";
+
+            renderPipelineSidebar();
+            renderCentralWorkspace();
+            renderRightSidebar();
+        }
+
+        // Render Pipeline Channels List based on selected Tab
+        function renderPipelineSidebar() {
+            const listEl = document.getElementById('pipelineList');
+            const searchVal = state.pipelineSearchQuery.toLowerCase();
+
+            let items = [];
+            if (state.currentTab === 'chats') {
+                items = state.chats.filter(c => c.type === 'one-to-one');
+            } else if (state.currentTab === 'groups') {
+                items = state.chats.filter(c => c.type === 'group');
+            } else if (state.currentTab === 'contacts') {
+                items = state.chats;
+            } else {
+                listEl.innerHTML = `
+                    <div class="flex flex-col items-center justify-center text-slate-500 py-10 text-center px-4">
+                        <i data-lucide="layers" class="w-8 h-8 text-slate-600 mb-2"></i>
+                        <span class="text-[11px] font-mono leading-relaxed">No secondary listings necessary. Active telemetry dashboard router active on main workspace.</span>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            // Filter search queries
+            items = items.filter(i => i.name.toLowerCase().includes(searchVal) || (i.bio && i.bio.toLowerCase().includes(searchVal)));
+
+            if (items.length === 0) {
+                listEl.innerHTML = `
+                    <div class="flex flex-col items-center justify-center text-slate-500 py-10 text-center">
+                        <i data-lucide="alert-circle" class="w-6 h-6 text-slate-600 mb-1"></i>
+                        <span class="text-xs font-mono">No nodes filtered</span>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            listEl.innerHTML = items.map(item => {
+                const isActive = state.activeChatId === item.id;
+                const lastMsgArray = state.messages.filter(m => m.chatId === item.id);
+                const lastMsg = lastMsgArray[lastMsgArray.length - 1];
+                const displayDesc = lastMsg ? lastMsg.text : (item.bio || 'Route synced');
+                
+                return `
+                    <div onclick="selectPipeline('${item.id}')" 
+                        class="flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-all border ${
+                            isActive 
+                            ? 'bg-blue-600/15 border-blue-500/35 shadow-sm' 
+                            : 'border-transparent hover:bg-slate-800/40 hover:border-slate-800/60'
+                        }">
+                        <div class="relative flex-shrink-0">
+                            <div class="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700/60 flex items-center justify-center text-xl select-none">
+                                ${item.avatar}
+                            </div>
+                            ${item.status === 'Online' ? '<span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-slate-950 rounded-full animate-pulse"></span>' : ''}
+                        </div>
+                        <div class="flex-grow min-w-0">
+                            <div class="flex justify-between items-center mb-0.5">
+                                <h4 class="text-xs font-bold text-white truncate flex items-center gap-1">
+                                    ${item.name}
+                                    ${item.isAI ? '<i data-lucide="sparkles" class="w-3 h-3 text-purple-400"></i>' : ''}
+                                </h4>
+                                <span class="text-[10px] text-slate-500">${lastMsg ? lastMsg.timestamp : ''}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 truncate font-mono">${displayDesc}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function handleSearchQuery(val) {
+            state.pipelineSearchQuery = val;
+            renderPipelineSidebar();
+        }
+
+        function selectPipeline(id) {
+            state.activeChatId = id;
+            playInteractionSound('click');
+            renderPipelineSidebar();
+            renderCentralWorkspace();
+            renderRightSidebar();
+        }
+
+        // Core Display Routers based on state
+        function renderCentralWorkspace() {
+            const workspace = document.getElementById('centralCoreWorkspace');
+            const activeChat = state.chats.find(c => c.id === state.activeChatId) || state.chats[0];
+
+            if (state.currentTab === 'settings') {
+                renderSettingsPanel(workspace);
+                return;
+            }
+            if (state.currentTab === 'admin') {
+                renderAdminDashboard(workspace);
+                return;
+            }
+
+            // Otherwise we are in a Standard Chat Pipeline mode
+            renderChatPipeline(workspace, activeChat);
+        }
+
+        // Setup direct messaging frame
+        function renderChatPipeline(workspace, chatObj) {
+            const chatMessages = state.messages.filter(m => m.chatId === chatObj.id);
+
+            workspace.innerHTML = `
+                <!-- Chat Header -->
+                <div class="px-4 py-3 border-b border-slate-800/60 bg-slate-900/30 backdrop-blur-md flex justify-between items-center z-10">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xl select-none">
+                            ${chatObj.avatar}
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-white flex items-center gap-1.5">
+                                ${chatObj.name}
+                                ${chatObj.isAI ? '<span class="bg-purple-500/15 text-purple-400 text-[9px] font-bold px-1.5 py-0.5 rounded-full flex items-center gap-0.5 border border-purple-500/20"><i data-lucide="sparkles" class="w-2.5 h-2.5"></i> Gemini AI</span>' : ''}
+                            </h3>
+                            <p class="text-[10px] text-emerald-400 font-medium flex items-center gap-1 font-mono">
+                                <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-ping"></span>
+                                ${state.aiIsTyping ? 'Writing Response...' : chatObj.status || 'Active connection'}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="triggerToast('Connecting clear voice link...', '📞')" class="text-slate-400 hover:text-white p-2 hover:bg-slate-800/40 rounded-lg transition-all">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="toggleInfoSidebar()" class="p-2 rounded-lg transition-all ${state.rightSidebarOpen ? 'bg-blue-600/15 text-blue-400 border border-blue-500/20' : 'text-slate-400 hover:text-white'}">
+                            <i data-lucide="info" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Messages Stream Panel Container -->
+                <div id="messagesStream" class="flex-grow overflow-y-auto p-4 space-y-4 custom-scrollbar">
+                    <div class="flex flex-col items-center justify-center py-4 space-y-2">
+                        <span class="text-[10px] bg-slate-900/80 border border-slate-800 px-3 py-1 rounded-full text-slate-500 uppercase tracking-widest font-semibold flex items-center gap-1.5">
+                            <i data-lucide="lock" class="w-3 h-3 text-emerald-400"></i> Cryptographic routing active
+                        </span>
+                    </div>
+
+                    ${chatMessages.map(msg => renderMessageBubble(msg, chatObj)).join('')}
+
+                    ${state.aiIsTyping ? `
+                        <div class="flex flex-col items-start space-y-1">
+                            <span class="text-[10px] text-slate-500 font-semibold flex items-center gap-1">${chatObj.name}</span>
+                            <div class="bg-slate-900 border border-slate-800 px-4 py-3 rounded-2xl rounded-tl-none flex items-center gap-1.5 shadow-md">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style="animation-delay: 0ms"></span>
+                                <span class="w-2 h-2 bg-purple-500 rounded-full animate-bounce" style="animation-delay: 150ms"></span>
+                                <span class="w-2 h-2 bg-cyan-500 rounded-full animate-bounce" style="animation-delay: 300ms"></span>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+
+                <!-- Interactive Media Attach Bar Preview -->
+                <div id="inlineAttachBar" class="hidden px-4 py-2 bg-slate-900 border-t border-slate-800 flex items-center justify-between">
+                    <span id="inlineAttachLabel" class="text-xs text-blue-400 font-mono"></span>
+                    <button onclick="clearSelectedAttachment()" class="text-slate-500 hover:text-white">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Rich Input Dispatch Drawer Panel -->
+                <div class="p-3 border-t border-slate-800/60 bg-slate-900/30 backdrop-blur-md">
+                    <div class="flex items-center gap-3">
+                        <button onclick="openAttachmentModal()" class="p-2.5 rounded-xl text-slate-400 hover:text-white bg-slate-950/60 border border-slate-800/80 transition-all">
+                            <i data-lucide="paperclip" class="w-4 h-4"></i>
+                        </button>
+                        
+                        <div class="flex-grow relative flex items-center bg-slate-950/60 border border-slate-800/80 rounded-xl px-3 py-1.5 focus-within:border-blue-500 transition-all">
+                            ${state.isRecording ? `
+                                <div class="flex items-center justify-between w-full">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 bg-rose-500 rounded-full animate-ping"></span>
+                                        <span class="text-xs text-rose-400 font-bold font-mono">REC: 0:${state.recordingDuration < 10 ? '0' + state.recordingDuration : state.recordingDuration}</span>
+                                    </div>
+                                    <canvas id="liveAudioWave" class="w-32 h-6 mx-2 bg-transparent"></canvas>
+                                    <button onclick="cancelVoiceNote()" class="text-slate-500 hover:text-slate-300 text-xs font-semibold uppercase hover:underline">Cancel</button>
+                                </div>
+                            ` : `
+                                <input type="text" id="chatInputMessage" placeholder="${chatObj.isAI ? 'Ask ChatVerse AI core...' : 'Type secure message...'}"
+                                    onkeydown="handleInputKey(event)"
+                                    class="w-full bg-transparent text-xs text-slate-200 outline-none pr-6" />
+                            `}
+                        </div>
+
+                        ${state.isRecording ? `
+                            <button onclick="saveVoiceNote()" class="p-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-red-500 text-white shadow-lg transition-all animate-pulse">
+                                <i data-lucide="square" class="w-4 h-4"></i>
+                            </button>
+                        ` : `
+                            <div class="flex items-center gap-2">
+                                <button onclick="triggerVoiceRecord()" class="p-2.5 rounded-xl text-slate-400 hover:text-white bg-slate-950/60 border border-slate-800/80 transition-all">
+                                    <i data-lucide="mic" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="dispatchMessage()" class="p-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white shadow-lg shadow-blue-600/10 transition-all">
+                                    <i data-lucide="send-horizontal" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+            scrollToLatestMessage();
+
+            if (state.isRecording) {
+                initLiveWaveform();
+            }
+        }
+
+        // Render Message Bubbles layout
+        function renderMessageBubble(msg, chatObj) {
+            const isMe = msg.sender === 'me';
+            
+            return `
+                <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} relative group animate-fade-in">
+                    ${!isMe ? `<span class="text-[10px] text-slate-500 mb-1 ml-1 font-semibold">${chatObj.name}</span>` : ''}
+                    
+                    <div class="max-w-[80%] md:max-w-[70%] rounded-2xl px-4 py-2.5 relative shadow-lg ${
+                        isMe 
+                        ? 'bg-gradient-to-tr from-blue-600 to-indigo-600 text-white rounded-tr-none' 
+                        : 'bg-slate-900 border border-slate-800/80 text-slate-200 rounded-tl-none'
+                    }">
+                        <!-- Text text markup -->
+                        ${msg.text ? `<p class="text-sm leading-relaxed whitespace-pre-wrap font-sans">${msg.text}</p>` : ''}
+
+                        <!-- Image shared assets format -->
+                        ${msg.mediaType === 'image' ? `
+                            <div class="my-2 rounded-lg overflow-hidden border border-slate-800 max-w-full">
+                                <img src="${msg.mediaUrl}" onclick="zoomMedia('${msg.mediaUrl}', 'IMAGE ATTACHMENT')" alt="Shared visual vector" class="w-full h-auto max-h-60 object-cover cursor-zoom-in">
+                            </div>
+                        ` : ''}
+
+                        <!-- Document Attachment layout -->
+                        ${msg.mediaType === 'document' ? `
+                            <div class="my-2 p-3 bg-slate-950 border border-slate-800 rounded-lg flex items-center justify-between text-xs">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="file-text" class="w-5 h-5 text-cyan-400"></i>
+                                    <span class="font-semibold text-slate-300 truncate max-w-[120px] font-mono">${msg.fileName}</span>
+                                </div>
+                                <button onclick="triggerToast('Downloading secure package...', '⬇️')" class="text-blue-400 hover:underline">Download</button>
+                            </div>
+                        ` : ''}
+
+                        <!-- Code layout styling -->
+                        ${msg.mediaType === 'code' ? `
+                            <div class="my-2 bg-slate-950 border border-slate-800 rounded-lg overflow-hidden font-mono text-[11px]">
+                                <div class="bg-slate-900 px-3 py-1 flex justify-between items-center text-[10px] border-b border-slate-800 text-slate-400">
+                                    <span>JAVASCRIPT ROUTINE</span>
+                                    <button onclick="copyToClipboard(\`${msg.codeSnippet}\`)" class="hover:text-white">Copy</button>
+                                </div>
+                                <pre class="p-3 overflow-x-auto text-emerald-400">${msg.codeSnippet}</pre>
+                            </div>
+                        ` : ''}
+
+                        <!-- Simulated Voice player -->
+                        ${msg.isVoiceNote ? `
+                            <div class="flex items-center gap-3 min-w-[200px]">
+                                <button onclick="playVoiceMock('${msg.id}', ${msg.duration})" class="w-8 h-8 rounded-full bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center transition-all flex-shrink-0">
+                                    <i data-lucide="play" class="w-4 h-4 ml-0.5"></i>
+                                </button>
+                                <div class="flex-grow flex items-center gap-0.5 h-6">
+                                    ${Array.from({length: 15}).map(() => `
+                                        <span class="w-[3px] rounded-full bg-slate-700" style="height: ${Math.floor(Math.random() * 80) + 20}%"></span>
+                                    `).join('')}
+                                </div>
+                                <span class="text-[10px] text-slate-400 font-mono">0:${msg.duration < 10 ? '0' + msg.duration : msg.duration}</span>
+                            </div>
+                        ` : ''}
+
+                        <!-- Status parameters info -->
+                        <div class="flex justify-end items-center gap-1.5 mt-1.5 text-[9px] text-slate-400 font-mono">
+                            <span>${msg.timestamp}</span>
+                            ${isMe ? '<i data-lucide="check-check" class="w-3.5 h-3.5 text-cyan-400"></i>' : ''}
+                        </div>
+                    </div>
+
+                    <!-- Message Actions Hover overlay menu -->
+                    <div class="opacity-0 group-hover:opacity-100 flex items-center gap-2 mt-1.5 transition-opacity ${isMe ? 'flex-row-reverse mr-2' : 'ml-2'} text-slate-500 text-xs">
+                        <button onclick="starMessage('${msg.id}')" title="Star Vector" class="hover:text-amber-400"><i data-lucide="star" class="w-3.5 h-3.5"></i></button>
+                        <button onclick="pinMessage('${msg.id}')" title="Pin Vector" class="hover:text-blue-400"><i data-lucide="pin" class="w-3.5 h-3.5"></i></button>
+                        <button onclick="deleteMsg('${msg.id}')" title="Delete Payload" class="hover:text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Star & Pin workflow mock actions
+        function starMessage(id) {
+            triggerToast("Signal added to favorites", "⭐");
+        }
+        function pinMessage(id) {
+            triggerToast("Node anchored to top workspace view", "📌");
+        }
+        function deleteMsg(id) {
+            state.messages = state.messages.filter(m => m.id !== id);
+            renderCentralWorkspace();
+            triggerToast("Payload discarded.", "🗑️");
+        }
+
+        function scrollToLatestMessage() {
+            setTimeout(() => {
+                const stream = document.getElementById('messagesStream');
+                if (stream) {
+                    stream.scrollTop = stream.scrollHeight;
+                }
+            }, 50);
+        }
+
+        function handleInputKey(e) {
+            if (e.key === 'Enter') {
+                dispatchMessage();
+            }
+        }
+
+        // Dispatch messages workflow
+        function dispatchMessage() {
+            const input = document.getElementById('chatInputMessage');
+            if (!input && !state.selectedAttachment) return;
+            
+            const txt = input ? input.value.trim() : '';
+            if (!txt && !state.selectedAttachment) return;
+
+            playInteractionSound('send');
+
+            const msgId = `m-${Date.now()}`;
+            const newMsg = {
+                id: msgId,
+                chatId: state.activeChatId,
+                sender: 'me',
+                text: txt,
+                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                status: 'sent'
+            };
+
+            if (state.selectedAttachment) {
+                newMsg.mediaType = state.selectedAttachment.type;
+                if (state.selectedAttachment.type === 'image') {
+                    newMsg.mediaUrl = state.selectedAttachment.payload;
+                } else if (state.selectedAttachment.type === 'document') {
+                    newMsg.fileName = state.selectedAttachment.payload;
+                } else if (state.selectedAttachment.type === 'code') {
+                    newMsg.codeSnippet = state.selectedAttachment.payload;
+                }
+            }
+
+            state.messages.push(newMsg);
+            
+            if (input) input.value = '';
+            clearSelectedAttachment();
+            renderCentralWorkspace();
+
+            // Run Simulated Partner Replies
+            const currentChatObj = state.chats.find(c => c.id === state.activeChatId);
+            if (currentChatObj && currentChatObj.isAI) {
+                setTimeout(() => {
+                    queryGemini(txt || "[Shared context attachment]");
+                }, 1000);
+            } else {
+                simulateReply(state.activeChatId);
+            }
+        }
+
+        function simulateReply(chatId) {
+            state.aiIsTyping = true;
+            renderCentralWorkspace();
+            setTimeout(() => {
+                const partnerReplies = [
+                    "Telemetry checked out. Proceeding to synchronize local grids.",
+                    "Sleek implementation! The custom canvas background nodes look highly responsive.",
+                    "Let's prepare this project for our synchronization session tomorrow.",
+                    "Understood. Submitting dispatch payload variables next."
+                ];
+                const replyText = partnerReplies[Math.floor(Math.random() * partnerReplies.length)];
+                
+                const responseMsg = {
+                    id: `sim-${Date.now()}`,
+                    chatId: chatId,
+                    sender: chatId,
+                    text: replyText,
+                    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                    status: 'read'
+                };
+
+                state.messages.push(responseMsg);
+                state.aiIsTyping = false;
+                playInteractionSound('receive');
+                renderCentralWorkspace();
+                triggerToast("Response payload received!", "💬");
+            }, 3000);
+        }
+
+        // Render Settings Page View template
+        function renderSettingsPanel(workspace) {
+            workspace.innerHTML = `
+                <div class="h-full overflow-y-auto p-6 space-y-6 text-slate-200 custom-scrollbar animate-fade-in">
+                    <div>
+                        <h2 class="text-2xl font-bold font-poppins text-white flex items-center gap-2">
+                            <i data-lucide="settings" class="w-6 h-6 text-blue-400"></i> Account Preferences
+                        </h2>
+                        <p class="text-slate-400 text-xs">Configure security, profiles, audio settings, and client theme properties.</p>
+                    </div>
+
+                    <!-- Card setup -->
+                    <div class="bg-slate-900/60 border border-slate-800/85 p-5 rounded-xl space-y-4">
+                        <h3 class="text-sm font-semibold text-white border-b border-slate-800/80 pb-2">DISPATCH IDENTITY</h3>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-blue-500 to-purple-600 flex items-center justify-center text-3xl select-none shadow-md">
+                                ${state.currentUser.avatar}
+                            </div>
+                            <div>
+                                <p class="text-white font-semibold">${state.currentUser.name}</p>
+                                <p class="text-slate-500 text-xs">${state.currentUser.username} • ${state.currentUser.role}</p>
+                                <button onclick="changeAvatarPrompt()" class="text-blue-400 hover:underline text-[11px] font-medium mt-1 inline-block">Update Node Icon</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-slate-400 text-xs font-semibold mb-1">DISPLAY USERNAME</label>
+                                <input type="text" id="settingsUsername" value="${state.currentUser.name}" oninput="updateProfileField('name', this.value)"
+                                    class="w-full bg-slate-950/60 border border-slate-800 focus:border-blue-500 rounded-lg p-2 text-xs text-slate-200 outline-none" />
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 text-xs font-semibold mb-1">BIOMETRICS BIO</label>
+                                <input type="text" id="settingsBio" value="${state.currentUser.bio}" oninput="updateProfileField('bio', this.value)"
+                                    class="w-full bg-slate-950/60 border border-slate-800 focus:border-blue-500 rounded-lg p-2 text-xs text-slate-200 outline-none" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings System Panel options -->
+                    <div class="bg-slate-900/60 border border-slate-800/85 p-5 rounded-xl space-y-4">
+                        <h3 class="text-sm font-semibold text-white border-b border-slate-800/80 pb-2">HARDWARE CONTROL</h3>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-medium text-slate-200">System Audio Alerts</p>
+                                <p class="text-[10px] text-slate-500">Enable micro-interactions beep arrays during pipeline activity.</p>
+                            </div>
+                            <button onclick="toggleSystemSounds()" class="w-12 h-6 rounded-full transition-colors relative flex items-center px-1 ${state.soundEnabled ? 'bg-blue-600' : 'bg-slate-800'}">
+                                <div class="w-4 h-4 bg-white rounded-full transition-transform ${state.soundEnabled ? 'translate-x-6' : 'translate-x-0'}"></div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center text-xs text-slate-500">
+                        <span>Identity validated through Secure JWT Node parameters.</span>
+                        <button onclick="triggerLogout()" class="bg-rose-600 hover:bg-rose-500 text-white font-medium text-xs px-4 py-2 rounded-lg transition-all">Discard Credentials</button>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function updateProfileField(field, val) {
+            state.currentUser[field] = val;
+        }
+
+        function changeAvatarPrompt() {
+            const emojis = ['⚡', '🦁', '🦉', '👽', '💀', '🤖', '🦊', '🚀'];
+            const chosen = emojis[Math.floor(Math.random() * emojis.length)];
+            state.currentUser.avatar = chosen;
+            renderCentralWorkspace();
+            document.getElementById('userAvatarPlaceholder').innerText = chosen;
+            triggerToast("Visual node parameters updated!", "✨");
+        }
+
+        function toggleSystemSounds() {
+            state.soundEnabled = !state.soundEnabled;
+            playInteractionSound('click');
+            renderCentralWorkspace();
+            triggerToast(state.soundEnabled ? "Audio arrays online" : "Audio arrays deactivated", "🔊");
+        }
+
+        // Render Administrator Analytics Dashboard Telemetry view
+        function renderAdminDashboard(workspace) {
+            workspace.innerHTML = `
+                <div class="h-full overflow-y-auto p-6 space-y-6 text-slate-200 custom-scrollbar animate-fade-in">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div>
+                            <h2 class="text-2xl font-bold font-poppins text-white flex items-center gap-2">
+                                <i data-lucide="shield" class="w-6 h-6 text-purple-400"></i> Server Infrastructure
+                            </h2>
+                            <p class="text-slate-400 text-xs">Real-time connection density analytics & system health matrices.</p>
+                        </div>
+                        <button onclick="triggerToast('Broadcast queued to active pipelines!', '📢')" class="bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs px-4 py-2 rounded-lg flex items-center gap-2 transition-all shadow-md">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i> Broadcast Packet
+                        </button>
+                    </div>
+
+                    <!-- Performance Grid stats cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-slate-900/60 border border-slate-800/85 p-4 rounded-xl flex items-center justify-between">
+                            <div>
+                                <p class="text-slate-400 text-[10px] font-semibold tracking-wider">SOCKET PIPELINES</p>
+                                <h3 class="text-2xl font-bold text-white mt-1">2,814</h3>
+                                <span class="text-emerald-400 text-[10px] font-medium flex items-center gap-1 mt-1">
+                                    <i data-lucide="trending-up" class="w-3 h-3"></i> +14.2% online
+                                </span>
+                            </div>
+                            <div class="p-3 bg-blue-500/10 text-blue-400 rounded-lg">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900/60 border border-slate-800/85 p-4 rounded-xl flex items-center justify-between">
+                            <div>
+                                <p class="text-slate-400 text-[10px] font-semibold tracking-wider">INTELLIGENCE CALLS</p>
+                                <h3 class="text-2xl font-bold text-white mt-1">94,204</h3>
+                                <span class="text-emerald-400 text-[10px] font-medium flex items-center gap-1 mt-1">
+                                    Uptime 99.9% accurate
+                                </span>
+                            </div>
+                            <div class="p-3 bg-purple-500/10 text-purple-400 rounded-lg">
+                                <i data-lucide="sparkles" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900/60 border border-slate-800/85 p-4 rounded-xl flex items-center justify-between">
+                            <div>
+                                <p class="text-slate-400 text-[10px] font-semibold tracking-wider">RESPONSE LATENCY</p>
+                                <h3 class="text-2xl font-bold text-white mt-1">12 ms</h3>
+                                <span class="text-cyan-400 text-[10px] font-medium flex items-center gap-1 mt-1">
+                                    Highly Responsive
+                                </span>
+                            </div>
+                            <div class="p-3 bg-cyan-500/10 text-cyan-400 rounded-lg">
+                                <i data-lucide="activity" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900/60 border border-slate-800/85 p-4 rounded-xl flex items-center justify-between">
+                            <div>
+                                <p class="text-slate-400 text-[10px] font-semibold tracking-wider">MEDIA DATA QUOTA</p>
+                                <h3 class="text-2xl font-bold text-white mt-1">18.4 GB</h3>
+                                <span class="text-rose-400 text-[10px] font-medium flex items-center gap-1 mt-1">
+                                    74% capacity used
+                                </span>
+                            </div>
+                            <div class="p-3 bg-rose-500/10 text-rose-400 rounded-lg">
+                                <i data-lucide="database" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts row -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-slate-900/60 border border-slate-800/85 p-5 rounded-xl">
+                            <h4 class="text-xs font-semibold text-white mb-4 uppercase tracking-wider">Pipeline Traffic Density (Last 6 Hours)</h4>
+                            <div class="w-full h-40 flex items-end">
+                                <svg class="w-full h-full text-blue-500" viewBox="0 0 500 150" fill="none">
+                                    <defs>
+                                        <linearGradient id="blueGlowGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.3"></stop>
+                                            <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"></stop>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M 0 130 C 60 110, 120 140, 180 80 C 240 50, 300 120, 360 60 C 420 30, 480 100, 500 40 L 500 150 L 0 150 Z" fill="url(#blueGlowGrad)"></path>
+                                    <path d="M 0 130 C 60 110, 120 140, 180 80 C 240 50, 300 120, 360 60 C 420 30, 480 100, 500 40" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"></path>
+                                </svg>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-slate-500 font-mono mt-2">
+                                <span>08:00 AM</span>
+                                <span>10:00 AM</span>
+                                <span>12:00 PM</span>
+                                <span>02:00 PM</span>
+                                <span>04:00 PM</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900/60 border border-slate-800/85 p-5 rounded-xl">
+                            <h4 class="text-xs font-semibold text-white mb-4 uppercase tracking-wider">Access Matrices</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-slate-400">Secure JWT Sockets Encryption</span>
+                                        <span class="text-blue-400 font-semibold font-mono">100%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden">
+                                        <div class="bg-blue-500 h-full rounded-full" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-slate-400">Canvas Node Animation Performance</span>
+                                        <span class="text-purple-400 font-semibold font-mono">60 FPS</span>
+                                    </div>
+                                    <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden">
+                                        <div class="bg-purple-500 h-full rounded-full" style="width: 95%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-slate-400">Core Gemini API Operational Status</span>
+                                        <span class="text-emerald-400 font-semibold font-mono">Active</span>
+                                    </div>
+                                    <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden">
+                                        <div class="bg-emerald-500 h-full rounded-full" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // Render Right Collapsible Details Sidebar Panel
+        function renderRightSidebar() {
+            const sidebar = document.getElementById('rightInformationPanel');
+            if (!state.rightSidebarOpen || state.currentTab === 'settings' || state.currentTab === 'admin') {
+                sidebar.classList.add('hidden');
+                return;
+            }
+
+            sidebar.classList.remove('hidden');
+            const activeChat = state.chats.find(c => c.id === state.activeChatId) || state.chats[0];
+
+            sidebar.innerHTML = `
+                <div class="p-4 border-b border-slate-800/60 flex justify-between items-center flex-shrink-0">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider">Workspace Node Properties</h4>
+                    <button onclick="toggleInfoSidebar()" class="text-slate-500 hover:text-white">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="p-5 flex-grow overflow-y-auto custom-scrollbar space-y-6">
+                    <!-- Avatar Metadata representation -->
+                    <div class="flex flex-col items-center justify-center text-center">
+                        <div class="w-20 h-20 rounded-2xl bg-slate-800 border-2 border-slate-700 flex items-center justify-center text-4xl mb-3 shadow-md select-none">
+                            ${activeChat.avatar}
+                        </div>
+                        <h3 class="text-sm font-bold text-white">${activeChat.name}</h3>
+                        <p class="text-[11px] text-slate-500 font-mono">${activeChat.isAI ? 'Intelligent Core Model' : activeChat.type === 'group' ? 'Guild Workspace' : 'Direct Workspace Partner'}</p>
+                    </div>
+
+                    <!-- Bio -->
+                    <div class="space-y-1">
+                        <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wide">Biographical Description</span>
+                        <p class="text-xs text-slate-300 leading-relaxed bg-slate-900/40 border border-slate-800/50 rounded-xl p-3 font-mono">
+                            ${activeChat.bio || 'Route initialized securely through secure portals.'}
+                        </p>
+                    </div>
+
+                    <!-- System specs -->
+                    <div class="space-y-3">
+                        <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wide">Infrastructure Details</span>
+                        <div class="space-y-2 text-xs font-mono">
+                            ${activeChat.phone ? `
+                                <div class="flex justify-between border-b border-slate-900 pb-1.5">
+                                    <span class="text-slate-500">Pipeline Route</span>
+                                    <span class="text-slate-300">${activeChat.phone}</span>
+                                </div>
+                            ` : ''}
+                            ${activeChat.email ? `
+                                <div class="flex justify-between border-b border-slate-900 pb-1.5">
+                                    <span class="text-slate-500">Dispatch Route</span>
+                                    <span class="text-slate-300 truncate max-w-[140px]">${activeChat.email}</span>
+                                </div>
+                            ` : ''}
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Telemetry Status</span>
+                                <span class="text-emerald-400 font-medium">Synced</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function toggleInfoSidebar() {
+            state.rightSidebarOpen = !state.rightSidebarOpen;
+            renderRightSidebar();
+            renderCentralWorkspace(); // Adjust centering of chat message box width
+        }
+
+        // Simulated HTML5 Audio Wave Record controller
+        function triggerVoiceRecord() {
+            if (state.isRecording) return;
+            state.isRecording = true;
+            state.recordingDuration = 0;
+            renderCentralWorkspace();
+            triggerToast("Mic input operational", "🎤");
+
+            state.voiceInterval = setInterval(() => {
+                state.recordingDuration += 1;
+                const durEl = document.querySelector('.text-rose-400');
+                if (durEl) {
+                    const secs = state.recordingDuration;
+                    durEl.innerText = `REC: 0:${secs < 10 ? '0' + secs : secs}`;
+                }
+            }, 1000);
+        }
+
+        function cancelVoiceNote() {
+            clearInterval(state.voiceInterval);
+            state.isRecording = false;
+            state.recordingDuration = 0;
+            renderCentralWorkspace();
+            triggerToast("Recording discarded.", "❌");
+        }
+
+        function saveVoiceNote() {
+            clearInterval(state.voiceInterval);
+            state.isRecording = false;
+            
+            playInteractionSound('send');
+
+            const voiceId = `voice-${Date.now()}`;
+            const voiceMsg = {
+                id: voiceId,
+                chatId: state.activeChatId,
+                sender: 'me',
+                isVoiceNote: true,
+                duration: state.recordingDuration,
+                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                status: 'sent'
+            };
+
+            state.messages.push(voiceMsg);
+            state.recordingDuration = 0;
+            renderCentralWorkspace();
+            triggerToast("Voice dispatch package completed!", "🎤");
+        }
+
+        // Animated canvas simulator for recording and playback sound waves
+        let waveAnimFrame = null;
+        function initLiveWaveform() {
+            const canvas = document.getElementById('liveAudioWave');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.clientWidth || 128;
+            canvas.height = 24;
+
+            const draw = () => {
+                if (!state.isRecording) {
+                    cancelAnimationFrame(waveAnimFrame);
+                    return;
+                }
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.beginPath();
+                ctx.moveTo(0, canvas.height / 2);
+                
+                ctx.strokeStyle = '#EF4444'; // Red recording sweep wave
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+
+                const time = Date.now() * 0.015;
+                for (let i = 0; i < canvas.width; i++) {
+                    const amplitude = Math.sin(time + i * 0.08) * 6 + Math.cos(time * 0.5 + i * 0.15) * 3;
+                    const waveY = canvas.height / 2 + amplitude * Math.sin(i * 0.02);
+                    ctx.lineTo(i, waveY);
+                }
+                ctx.stroke();
+                waveAnimFrame = requestAnimationFrame(draw);
+            };
+            draw();
+        }
+
+        function playVoiceMock(id, dur) {
+            playInteractionSound('click');
+            triggerToast("Decoding voice note frequency stream...", "🔊");
+        }
+
+        // Dynamic multimedia shares
+        function openAttachmentModal() {
+            document.getElementById('attachmentModal').classList.remove('hidden');
+        }
+
+        function closeAttachmentModal() {
+            document.getElementById('attachmentModal').classList.add('hidden');
+        }
+
+        function attachAsset(type) {
+            closeAttachmentModal();
+            let payload = "";
+            let label = "";
+
+            if (type === 'image') {
+                payload = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&auto=format&fit=crop&q=60";
+                label = "Visual Graphic Payload Attached";
+            } else if (type === 'code') {
+                payload = "const deployPortal = (config) => {\n  console.log('Synchronizing pipeline secure sockets');\n};";
+                label = "JavaScript Source Attached";
+            } else if (type === 'document') {
+                payload = "Deploy-Sprint-Plan.pdf";
+                label = "Document Payload Attached: Deploy-Sprint-Plan.pdf";
+            }
+
+            state.selectedAttachment = { type, payload, label };
+
+            // Show inline bar indicator in bottom workspace
+            const bar = document.getElementById('inlineAttachBar');
+            const lbl = document.getElementById('inlineAttachLabel');
+            if (bar && lbl) {
+                bar.classList.remove('hidden');
+                lbl.innerText = label;
+            }
+            lucide.createIcons();
+        }
+
+        function clearSelectedAttachment() {
+            state.selectedAttachment = null;
+            const bar = document.getElementById('inlineAttachBar');
+            if (bar) {
+                bar.classList.add('hidden');
+            }
+        }
+
+        // Zoom view modals
+        function zoomMedia(url, title) {
+            const modal = document.getElementById('mediaViewerModal');
+            const img = document.getElementById('fullscreenImg');
+            const titleEl = document.getElementById('mediaViewerTitle');
+            if (modal && img && titleEl) {
+                modal.classList.remove('hidden');
+                img.src = url;
+                titleEl.innerText = title;
+            }
+        }
+
+        function closeMediaViewer() {
+            document.getElementById('mediaViewerModal').classList.add('hidden');
+        }
+
+        function copyToClipboard(text) {
+            // High fidelity fallback compatible clipboard routine
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            triggerToast("Payload source string copied!", "📋");
+        }
+
+        // Premium canvas neural connection network background script
+        function initNeuralBackground() {
+            const canvas = document.getElementById('neuralCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            
+            let width = (canvas.width = window.innerWidth);
+            let height = (canvas.height = window.innerHeight);
+
+            const particles = [];
+            const maxParticles = 65;
+
+            class NeuralNode {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 0.5;
+                    this.vy = (Math.random() - 0.5) * 0.5;
+                    this.radius = Math.random() * 2 + 1;
+                    this.alpha = Math.random() * 0.5 + 0.1;
+                }
+
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    if (this.x < 0 || this.x > width) this.vx = -this.vx;
+                    if (this.y < 0 || this.y > height) this.vy = -this.vy;
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(59, 130, 246, ${this.alpha})`;
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < maxParticles; i++) {
+                particles.push(new NeuralNode());
+            }
+
+            function drawConnections() {
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            const alpha = (1 - dist / 130) * 0.15;
+                            ctx.strokeStyle = `rgba(139, 92, 246, ${alpha})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            function animateLoop() {
+                ctx.clearRect(0, 0, width, height);
+                
+                // Dark radial background flow
+                const grad = ctx.createRadialGradient(width/2, height/2, 10, width/2, height/2, Math.max(width, height));
+                grad.addColorStop(0, '#0F172A');
+                grad.addColorStop(1, '#020617');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, width, height);
+
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+
+                drawConnections();
+                requestAnimationFrame(animateLoop);
+            }
+
+            animateLoop();
+
+            window.addEventListener('resize', () => {
+                if (canvas) {
+                    width = canvas.width = window.innerWidth;
+                    height = canvas.height = window.innerHeight;
+                }
+            });
+        }
+
+        // On Load initialization
+        window.onload = function() {
+            initNeuralBackground();
+            renderAuthScreen();
+        }
+    </script>
+</body>
+</html>
